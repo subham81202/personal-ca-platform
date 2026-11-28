@@ -52,6 +52,7 @@ services:
     ports:
       - "127.0.0.1:${UI_HOST_PORT:-5173}:5173"
     volumes:
+      - ../../frontend/index.html:/app/index.html:ro
       - ../../frontend/src:/app/src:ro
     depends_on:
       - backend

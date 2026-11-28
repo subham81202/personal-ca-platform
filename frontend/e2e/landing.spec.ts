@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("feature slides rotate in view and manual navigation pauses them", async ({ page }) => {
+test("feature slides rotate automatically in view and support manual navigation", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   const showcase = page.getByRole("region", { name: "Inside Personal CA" });
@@ -12,18 +12,17 @@ test("feature slides rotate in view and manual navigation pauses them", async ({
   const next = showcase.getByRole("button", { name: "Next feature" });
   await next.press("Enter");
   await expect(showcase.getByRole("heading", { name: "Review your ITR-1 draft" })).toBeVisible();
-  await expect(showcase.getByRole("button", { name: "Play slides" })).toBeVisible();
   await expect(showcase.getByRole("heading", { name: "Compare tax regimes" })).toHaveCount(0);
   await showcase.getByRole("link", { name: "Explore return drafts" }).click();
   await expect(page.locator("#prepare")).toHaveAttribute("open", "");
 });
 
-test("feature slides start paused with reduced motion and work by touch", async ({ browser }) => {
+test("feature slides respect reduced motion and work by touch", async ({ browser }) => {
   const page = await browser.newPage({ viewport: { width: 320, height: 740 }, hasTouch: true, reducedMotion: "reduce" });
   try {
     await page.goto(new URL("/", test.info().project.use.baseURL).href);
     const showcase = page.getByRole("region", { name: "Inside Personal CA" });
-    await expect(showcase.getByRole("button", { name: "Play slides" })).toBeVisible();
+    await expect(showcase.getByRole("button", { name: "Pause slides" })).toHaveCount(0);
     await showcase.getByRole("button", { name: "Show regime comparison" }).tap();
     await expect(showcase.getByRole("heading", { name: "Compare tax regimes" })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
