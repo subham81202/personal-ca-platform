@@ -1,0 +1,30 @@
+/* Shared brand primitives; local fallbacks keep both entry points usable offline. */
+:root {
+  --forest: #102f28;
+  --forest-soft: #1c4438;
+  --ink: #193b30;
+  --muted: #526559;
+  --cream: #f7f6f0;
+  --sage: #e7ecdf;
+  --mint: #edf2ec;
+  --lime: #dce8b9;
+  --paper: #fffef9;
+  --line: #d4dbce;
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: Inter, "Segoe UI", Arial, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --text-small: .8125rem;
+  --text-body: 1rem;
+  --text-lead: clamp(1.0625rem, 1.35vw, 1.1875rem);
+  --text-h1: clamp(3.5rem, 6.6vw, 6.75rem);
+  --text-h2: clamp(2.5rem, 4.3vw, 4rem);
+  --text-h3: clamp(1.75rem, 3vw, 2.875rem);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-soft: 0 2px 4px #102f2804, 0 12px 32px #102f2809;
+  --shadow-raised: 0 2px 6px #102f2808, 0 16px 40px #102f2812, 0 36px 64px #102f2808;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --section-space: clamp(4.5rem, 8vw, 8rem);
+  --edge: clamp(1.25rem, 5vw, 5rem);
+}

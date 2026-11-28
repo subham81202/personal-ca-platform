@@ -22,6 +22,7 @@ node_modules/
 frontend/dist/
 frontend/test-results/
 frontend/playwright-report/
+frontend/artifacts/
 .taste-skill/
 .hyperframes/
 
@@ -34,3 +35,4 @@ frontend/playwright-report/
 uploads/
 *.pdf
 !tax_rules/test_fixtures/*.pdf
+!frontend/public/media/sample-form-16.pdf
