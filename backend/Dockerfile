@@ -6,9 +6,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 COPY pyproject.toml ./
 COPY app ./app
+RUN pip install --no-cache-dir .
+
 COPY alembic.ini ./
 COPY alembic ./alembic
-RUN pip install --no-cache-dir .
 
 RUN useradd --create-home appuser
 USER appuser
