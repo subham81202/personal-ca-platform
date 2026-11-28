@@ -117,7 +117,9 @@ test("landing tour, keyboard navigation and workspace entry", async ({ page }) =
   await expect(page.locator("#compare")).toHaveAttribute("open", "");
   await expect(page.getByRole("heading", { name: "Regime comparison" })).toBeVisible();
   await page.getByText("Approve your draft", { exact: true }).click();
-  await expect(page.getByText("Awaiting approval")).toBeVisible();
+  const approvalStatus = page.getByLabel("Illustrative workflow preview").locator("#sample-status");
+  await expect(approvalStatus).toHaveText("Awaiting approval");
+  await expect(approvalStatus).toBeVisible();
   // The workspace must be usable while its optional typefaces are still loading.
   let releaseFont!: () => void;
   const fontReady = new Promise<void>(resolve => { releaseFont = resolve; });
