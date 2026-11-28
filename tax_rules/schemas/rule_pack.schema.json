@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Personal CA Versioned Tax Rule Pack",
+  "type": "object",
+  "required": [
+    "jurisdiction",
+    "statute_code",
+    "tax_period",
+    "rule_pack_version",
+    "status",
+    "currency",
+    "sources",
+    "rules"
+  ],
+  "properties": {
+    "jurisdiction": {
+      "type": "string",
+      "const": "IN"
+    },
+    "statute_code": {
+      "type": "string",
+      "enum": [
+        "IT_ACT_2025",
+        "IT_ACT_1961"
+      ]
+    },
+    "tax_period": {
+      "type": "string",
+      "pattern": "^(TY|FY)-[0-9]{4}-[0-9]{2,4}$"
+    },
+    "rule_pack_version": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "test-only",
+        "source_verified",
+        "ca_reviewed",
+        "tested",
+        "approved",
+        "released",
+        "superseded"
+      ]
+    },
+    "currency": {
+      "type": "string",
+      "const": "INR"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  }
+}

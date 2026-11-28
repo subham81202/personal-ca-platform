@@ -1,0 +1,7 @@
+node_modules
+.taste-skill
+motion/rupee-study/.hyperframes
+dist
+test-results
+playwright-report
+.git

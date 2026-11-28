@@ -1,0 +1,88 @@
+[
+  {
+    "source_id": "src_it_act_2025_tax_year",
+    "title": "Objective and Scope of the Income-tax Act, 2025 \u2014 Income Tax Department",
+    "source_url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/objective-and-scope-new-act",
+    "publication_date": "2026-11-19",
+    "effective_period": "TY-2026-27 onwards",
+    "tags": [
+      "tax year",
+      "income tax act 2025",
+      "assessment year",
+      "previous year",
+      "april 1 2026"
+    ],
+    "passage_text": "The Income-tax Act, 2025 takes effect from 1 April 2026 and introduces the concept of 'Tax Year' (a 12-month financial year period), replacing the dual 'Previous Year' and 'Assessment Year' terminology used under the Income-tax Act, 1961. Income earned during FY 2026-27 is referred to as Tax Year 2026-27. Prior assessments and proceedings for periods before 1 April 2026 remain valid under transitional provisions.",
+    "content_hash": "43b6511929aa3fc14e61c26076ae264759e9073c3d21a251fc27a51d47ebbc63"
+  },
+  {
+    "source_id": "src_itr1_eligibility",
+    "title": "File ITR-1 (Sahaj) Online User Manual \u2014 Income Tax Department",
+    "source_url": "https://www.incometax.gov.in/iec/foportal/help/how-to-file-itr1-form-sahaj",
+    "publication_date": "2026-11-20",
+    "effective_period": "TY-2026-27 / AY-2026-27",
+    "tags": [
+      "itr-1",
+      "sahaj",
+      "eligibility",
+      "50 lakh",
+      "salary",
+      "house property",
+      "exclusions"
+    ],
+    "passage_text": "Form ITR-1 (Sahaj) is applicable to a Resident and Ordinarily Resident (ROR) individual whose total income does not exceed Rs. 50 lakh from salary or pension, one house property, other sources such as bank/deposit interest and family pension, and agricultural income up to Rs. 5,000. It cannot be used by NRIs or RNORs, company directors, individuals with business or professional income, unlisted equity shares, more than one house property, or taxable capital gains outside permitted limits.",
+    "content_hash": "aeb577d670a605c8e0abc895d420a9906a693f5d7d65eec72deea84fae59d13f"
+  },
+  {
+    "source_id": "src_salaried_regimes",
+    "title": "Salaried Individuals Guidance \u2014 Income Tax Department",
+    "source_url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
+    "publication_date": "2026-07-09",
+    "effective_period": "TY-2026-27 / AY-2026-27",
+    "tags": [
+      "new regime",
+      "old regime",
+      "slabs",
+      "standard deduction",
+      "80c",
+      "80d",
+      "cess",
+      "salaried"
+    ],
+    "passage_text": "Salaried individuals can compare the default New Tax Regime (which offers lower progressive slabs and a standard deduction on salary, with limited exemptions) against the optional Old Tax Regime (which retains age-based basic exemption limits and Chapter VI-A deductions such as Section 80C, Section 80D, and eligible self-occupied housing loan interest). Health and Education Cess at 4% applies on income tax plus surcharge under both regimes.",
+    "content_hash": "6359599cc3a7ed84dd868ecb2085ac278ae98491edb9f2c4ce082f584813553f"
+  },
+  {
+    "source_id": "src_eri_assisted_filing",
+    "title": "Assisted Filing & ERI Registration \u2014 Income Tax Department",
+    "source_url": "https://www.incometax.gov.in/iec/foportal/help/assissted-filing",
+    "publication_date": "2026-08-19",
+    "effective_period": "Ongoing",
+    "tags": [
+      "eri",
+      "assisted filing",
+      "live filing",
+      "e-filing",
+      "authorization"
+    ],
+    "passage_text": "Submitting live Income Tax Returns on behalf of taxpayers through the e-Filing portal requires formal registration as an e-Return Intermediary (ERI), explicit taxpayer client authorization, and approved API integration. Until ERI registration and production API access are confirmed, platforms should restrict workflows to return draft preparation and export for taxpayer review.",
+    "content_hash": "df89af6d023d29dd2bcac67361f8399b6653b84467a792fee94e3d17a2fc65e6"
+  },
+  {
+    "source_id": "src_dpdp_rules_2025",
+    "title": "Digital Personal Data Protection (DPDP) Rules, 2025 \u2014 PIB",
+    "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190014",
+    "publication_date": "2025-11-14",
+    "effective_period": "Phased commencement",
+    "tags": [
+      "dpdp",
+      "privacy",
+      "consent",
+      "data protection",
+      "erasure",
+      "breach"
+    ],
+    "passage_text": "The Government of India notified the Digital Personal Data Protection (DPDP) Rules, 2025 on 14 November 2025 under the DPDP Act, 2023. Data fiduciaries must provide clear notice, obtain verifiable consent, implement reasonable security safeguards, support consent withdrawal and data erasure, and follow breach notification obligations.",
+    "content_hash": "485917ca3a77fbb920e1a28444132946910024fc28507ec92a59c31857d2da0a"
+  }
+]

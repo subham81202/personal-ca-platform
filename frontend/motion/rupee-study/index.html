@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Rupee engraving</title>
+<style>
+*{box-sizing:border-box}html,body,#study{width:100%;height:100%;margin:0;overflow:hidden;background:#102f28}
+#study{position:relative}canvas{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 50%}
+</style></head><body>
+<div id="study" data-composition-id="rupee-study" data-start="0" data-duration="3" data-width="800" data-height="740" data-no-timeline>
+ <canvas id="plate" width="1200" height="1110"></canvas><canvas id="face" width="1200" height="1110"></canvas>
+</div>
+<script>
+const tau = 2 * Math.PI;
+function plate(id) {
+  const ctx = document.getElementById(id).getContext("2d");
+  ctx.scale(1.5, 1.5);
+  ctx.translate(400, 370);
+  return ctx;
+}
+function ring(ctx, radius, ink, weight = 1) {
+  ctx.beginPath(); ctx.arc(0, 0, radius, 0, tau);
+  ctx.lineWidth = weight; ctx.strokeStyle = ink; ctx.stroke();
+}
+const base = plate("plate");
+base.strokeStyle = "#244139"; base.lineWidth = .65;
+for(let x = -364; x < 400; x += 52) {
+  for(let y = -364; y < 370; y += 52) {
+    base.beginPath(); base.moveTo(x-2,y); base.lineTo(x+2,y);
+    base.moveTo(x,y-2); base.lineTo(x,y+2); base.stroke();
+  }
+}
+for(const radius of [266, 270, 318]) ring(base, radius, "#425b49", .7);
+for(let i=0;i<160;i++) {
+  const angle=tau*i/160;
+  const r=i%10===0?326:320;
+  base.beginPath(); base.moveTo(317*Math.cos(angle),317*Math.sin(angle));
+  base.lineTo(r*Math.cos(angle),r*Math.sin(angle)); base.strokeStyle="#71846a";base.stroke();
+}
+// A lathe-engraved rosette. Each line uses the same periodic curve with a small phase offset.
+const face=plate("face");
+const metal=face.createLinearGradient(-230,-230,220,250);
+for(const [stop,colour] of [[0,"#718e70"],[.18,"#c6d1a3"],[.32,"#f1dfad"],[.48,"#8caa86"],[.65,"#d4cc9d"],[.83,"#688d75"],[1,"#cbcc9d"]]) metal.addColorStop(stop,colour);
+for(let i=0;i<110;i++) {
+  const phase=tau*i/110;
+  face.beginPath();
+  for(let j=0;j<=1512;j++) {
+    const t=tau*j/1512;
+    const r=194+43*Math.cos(14*t+phase)+17*Math.cos(14*t-phase)+9*Math.cos(28*t+phase);
+    const x=r*Math.cos(t), y=r*Math.sin(t);
+    if(j===0)face.moveTo(x,y);else face.lineTo(x,y);
+  }
+  face.strokeStyle=metal;face.lineWidth=.9;face.stroke();
+}
+for(const r of [115,119,123,128])ring(face,r,metal,1);
+for(let i=0;i<180;i++){
+ const a=tau*i/180;
+ face.beginPath();face.moveTo(128*Math.cos(a),128*Math.sin(a));face.lineTo(134*Math.cos(a+.018),134*Math.sin(a+.018));
+ face.strokeStyle=metal;face.lineWidth=1;face.stroke();
+}
+// Engraved rupee with an offset shadow, concentric ruled centre and a metallic face.
+for(let i=-100;i<=100;i+=3) {
+ const half=Math.sqrt(104*104-i*i);
+ face.beginPath();face.moveTo(-half,i);face.lineTo(half,i);face.lineWidth=.7;face.strokeStyle="#3b5142";face.stroke();
+}
+face.font="148px serif";face.textAlign="center";face.textBaseline="middle";
+face.fillStyle="#061a14";face.fillText("₹",3,11);
+face.fillStyle=metal;face.fillText("₹",0,7);
+const motion=document.getElementById("face").animate([
+ {transform:"rotate(-10deg) scale(.92)",opacity:.66},
+ {transform:"rotate(0deg) scale(1)",opacity:1}
+],{duration:2450,easing:"cubic-bezier(.16,.8,.3,1)",fill:"both",iterations:1});
+motion.pause();motion.currentTime=0;
+</script></body></html>

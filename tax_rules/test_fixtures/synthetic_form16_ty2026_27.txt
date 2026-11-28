@@ -1,0 +1,13 @@
+FORM NO. 16 — SYNTHETIC TEST FIXTURE (NOT A REAL TAXPAYER DOCUMENT)
+Part A & Part B Summary
+Employer: ACME INDIA SYNTHETIC TECHNOLOGIES PVT LTD
+TAN of Deductor: BLRA12345B
+Tax Year: 2026-27
+Gross Salary: INR 15,00,000.00
+Standard Deduction: INR 75,000.00
+Total TDS: INR 1,10,000.00
+
+Page 2 — Declared Chapter VI-A Deductions (Synthetic)
+Section 80C: INR 1,50,000.00
+Section 80D: INR 25,000.00
+Savings Bank Interest: INR 12,400.00

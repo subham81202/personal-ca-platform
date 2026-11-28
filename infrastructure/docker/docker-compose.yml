@@ -1,0 +1,58 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: pca_dev
+      POSTGRES_PASSWORD: pca_dev_password
+      POSTGRES_DB: personal_ca_dev
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pca_dev -d personal_ca_dev"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:${REDIS_HOST_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  backend:
+    build:
+      context: ../../backend
+    env_file:
+      - ../../.env
+    environment:
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:${UI_HOST_PORT:-5173}}
+    ports:
+      - "127.0.0.1:${API_HOST_PORT:-8000}:8000"
+    volumes:
+      - ../../tax_rules:/app/tax_rules:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ../../frontend
+    environment:
+      VITE_API_BASE_URL: http://localhost:${API_HOST_PORT:-8000}/api/v1
+    ports:
+      - "127.0.0.1:${UI_HOST_PORT:-5173}:5173"
+    volumes:
+      - ../../frontend/src:/app/src:ro
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

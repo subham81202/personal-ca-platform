@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Local import shortcut (absolute Windows junction)
+/app
+
+# Local logs and editor state
+*.log
+.vscode/
+.idea/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+.taste-skill/
+.hyperframes/
+
+# Environment & Secrets (NEVER commit)
+.env
+.env.*
+!.env.example
+
+# Local customer or synthetic uploads
+uploads/
+*.pdf
+!tax_rules/test_fixtures/*.pdf

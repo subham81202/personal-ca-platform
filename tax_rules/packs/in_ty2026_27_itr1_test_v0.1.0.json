@@ -1,0 +1,220 @@
+{
+  "jurisdiction": "IN",
+  "statute_code": "IT_ACT_2025",
+  "tax_period": "TY-2026-27",
+  "rule_pack_version": "0.1.0-test",
+  "status": "test-only",
+  "currency": "INR",
+  "effective_from": "2026-04-01",
+  "effective_to": "2027-03-31",
+  "ca_reviewed": false,
+  "sources": [
+    {
+      "id": "itd_new_act_scope",
+      "title": "Objective and scope of the New Act \u2014 Income Tax Department",
+      "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/objective-and-scope-new-act"
+    },
+    {
+      "id": "itd_itr1_manual",
+      "title": "File ITR-1 (Sahaj) Online User Manual \u2014 Income Tax Department",
+      "url": "https://www.incometax.gov.in/iec/foportal/help/how-to-file-itr1-form-sahaj"
+    },
+    {
+      "id": "itd_salaried_slabs",
+      "title": "Salaried Individuals Guidance \u2014 Income Tax Department",
+      "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"
+    }
+  ],
+  "itr1_limits": {
+    "max_total_income": "5000000.00",
+    "max_agricultural_income": "5000.00",
+    "max_house_properties": 1
+  },
+  "cess_rate": "0.04",
+  "rounding_increment": "10",
+  "regimes": {
+    "new": {
+      "label": "New Tax Regime (Default)",
+      "standard_deduction_salary": "75000.00",
+      "rebate_max_taxable_income": "1200000.00",
+      "rebate_max_amount": "60000.00",
+      "rebate_marginal_relief": true,
+      "allows_chapter_via_old_deductions": false,
+      "slabs_by_age": {
+        "under_60": [
+          {
+            "upto": "400000.00",
+            "rate": "0.00"
+          },
+          {
+            "upto": "800000.00",
+            "rate": "0.05"
+          },
+          {
+            "upto": "1200000.00",
+            "rate": "0.10"
+          },
+          {
+            "upto": "1600000.00",
+            "rate": "0.15"
+          },
+          {
+            "upto": "2000000.00",
+            "rate": "0.20"
+          },
+          {
+            "upto": "2400000.00",
+            "rate": "0.25"
+          },
+          {
+            "upto": null,
+            "rate": "0.30"
+          }
+        ],
+        "senior_60_79": [
+          {
+            "upto": "400000.00",
+            "rate": "0.00"
+          },
+          {
+            "upto": "800000.00",
+            "rate": "0.05"
+          },
+          {
+            "upto": "1200000.00",
+            "rate": "0.10"
+          },
+          {
+            "upto": "1600000.00",
+            "rate": "0.15"
+          },
+          {
+            "upto": "2000000.00",
+            "rate": "0.20"
+          },
+          {
+            "upto": "2400000.00",
+            "rate": "0.25"
+          },
+          {
+            "upto": null,
+            "rate": "0.30"
+          }
+        ],
+        "super_senior_80_plus": [
+          {
+            "upto": "400000.00",
+            "rate": "0.00"
+          },
+          {
+            "upto": "800000.00",
+            "rate": "0.05"
+          },
+          {
+            "upto": "1200000.00",
+            "rate": "0.10"
+          },
+          {
+            "upto": "1600000.00",
+            "rate": "0.15"
+          },
+          {
+            "upto": "2000000.00",
+            "rate": "0.20"
+          },
+          {
+            "upto": "2400000.00",
+            "rate": "0.25"
+          },
+          {
+            "upto": null,
+            "rate": "0.30"
+          }
+        ]
+      }
+    },
+    "old": {
+      "label": "Old Tax Regime (Opt-In)",
+      "standard_deduction_salary": "50000.00",
+      "rebate_max_taxable_income": "500000.00",
+      "rebate_max_amount": "12500.00",
+      "rebate_marginal_relief": false,
+      "allows_chapter_via_old_deductions": true,
+      "deduction_caps": {
+        "section_80c": "150000.00",
+        "section_80d_under_60": "25000.00",
+        "section_80d_senior": "50000.00",
+        "savings_interest_under_60": "10000.00",
+        "savings_interest_senior": "50000.00",
+        "self_occupied_home_loan_interest": "200000.00"
+      },
+      "slabs_by_age": {
+        "under_60": [
+          {
+            "upto": "250000.00",
+            "rate": "0.00"
+          },
+          {
+            "upto": "500000.00",
+            "rate": "0.05"
+          },
+          {
+            "upto": "1000000.00",
+            "rate": "0.20"
+          },
+          {
+            "upto": null,
+            "rate": "0.30"
+          }
+        ],
+        "senior_60_79": [
+          {
+            "upto": "300000.00",
+            "rate": "0.00"
+          },
+          {
+            "upto": "500000.00",
+            "rate": "0.05"
+          },
+          {
+            "upto": "1000000.00",
+            "rate": "0.20"
+          },
+          {
+            "upto": null,
+            "rate": "0.30"
+          }
+        ],
+        "super_senior_80_plus": [
+          {
+            "upto": "500000.00",
+            "rate": "0.00"
+          },
+          {
+            "upto": "1000000.00",
+            "rate": "0.20"
+          },
+          {
+            "upto": null,
+            "rate": "0.30"
+          }
+        ]
+      }
+    }
+  },
+  "rules": [
+    {
+      "code": "IN_TY2026_27_ITR1_ELIGIBILITY",
+      "rule_type": "eligibility",
+      "effective_from": "2026-04-01",
+      "effective_to": "2027-03-31",
+      "parameters": {
+        "max_total_income": "5000000.00"
+      },
+      "source_ids": [
+        "itd_itr1_manual"
+      ],
+      "review_status": "unapproved_test_only"
+    }
+  ]
+}

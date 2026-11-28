@@ -1,0 +1,77 @@
+from app.db.models.accounting import (
+    Category,
+    FinancialAccount,
+    Reconciliation,
+    Transaction,
+    TransactionMatch,
+)
+from app.db.models.base import Base
+from app.db.models.documents import (
+    Document,
+    DocumentLink,
+    DocumentVersion,
+    ExtractedField,
+    ExtractionJob,
+)
+from app.db.models.identity import (
+    ClientProfile,
+    Consent,
+    TaxProfile,
+    Tenant,
+    TenantMembership,
+    User,
+)
+from app.db.models.operations import (
+    AuditEvent,
+    BackgroundJob,
+    ComplianceTask,
+    Notification,
+    OutboxEvent,
+)
+from app.db.models.tax import (
+    EvidenceRequirement,
+    FilingAttempt,
+    LegalSource,
+    Recommendation,
+    ReturnApproval,
+    ReturnDraft,
+    TaxCalculation,
+    TaxCase,
+    TaxRule,
+    TaxRulePack,
+)
+
+__all__ = [
+    "AuditEvent",
+    "BackgroundJob",
+    "Base",
+    "Category",
+    "ClientProfile",
+    "ComplianceTask",
+    "Consent",
+    "Document",
+    "DocumentLink",
+    "DocumentVersion",
+    "EvidenceRequirement",
+    "ExtractedField",
+    "ExtractionJob",
+    "FilingAttempt",
+    "FinancialAccount",
+    "LegalSource",
+    "Notification",
+    "OutboxEvent",
+    "Recommendation",
+    "Reconciliation",
+    "ReturnApproval",
+    "ReturnDraft",
+    "TaxCalculation",
+    "TaxCase",
+    "TaxProfile",
+    "TaxRule",
+    "TaxRulePack",
+    "Tenant",
+    "TenantMembership",
+    "Transaction",
+    "TransactionMatch",
+    "User",
+]
