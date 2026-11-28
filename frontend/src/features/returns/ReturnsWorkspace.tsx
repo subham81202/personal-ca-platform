@@ -104,7 +104,8 @@ export function ReturnsWorkspace({ onNavigate }: { onNavigate: (section: NavSect
 
       <section className="card">
         <h2 className="section-title"><Icon name="calendar"/>Compliance reminders</h2>
-        <div className="table-scroll"><table className="data-table">
+        <p className="compliance-note" id="compliance-note">Verify current statutory due dates on <a href="https://www.incometax.gov.in/">incometax.gov.in</a> before relying on deadlines.</p>
+        <div className="table-scroll" role="region" aria-label="Compliance reminders" tabIndex={0}><table className="data-table" aria-describedby="compliance-note">
           <thead>
             <tr>
               <th>Due Date</th>
@@ -118,7 +119,7 @@ export function ReturnsWorkspace({ onNavigate }: { onNavigate: (section: NavSect
             {tasks.map((t) => (
               <tr key={t.id}>
                 <td><code>{t.due_date}</code></td>
-                <td>{t.title}<small style={{ display: "block" }}>{t.verification_note}</small></td>
+                <td>{t.title}</td>
                 <td>
                   <span className={`badge ${t.status === "completed" ? "badge-ok" : "badge-warn"}`}>
                     {t.status}
