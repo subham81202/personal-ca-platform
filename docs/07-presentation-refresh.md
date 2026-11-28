@@ -1,0 +1,86 @@
+# Personal CA presentation refresh
+
+GATE: FAIL 69 (design-taste first round). This template gate is not treated as the acceptance gate for this existing app: it rejects several explicit requirements, including sample labels, a carousel, scroll reveals, compact section heights and the closing CTA band. Its two genuine AA contrast findings (step numbers and salary decimal text) were corrected. The final independent axe scan reports no WCAG A/AA violations on the landing page. See the saved gate findings for the exact original checks; no skill files or checker results were modified, and no waivers were added.
+
+## Scope and review steps
+
+1. Landing and shared design primitives: product summary hero; richer Form 16, regime comparison and return-draft previews; native TypeScript interaction; workflow, privacy, FAQ, sample download, closing CTA and contact footer.
+2. Workspace presentation: shared palette, serif page titles, radii, softer shadows and chips; one due-date verification note above the reminders; readable dates and keyboard-scrollable table on mobile.
+3. Verification and handoff: presentation-only Playwright configuration, updated interaction coverage, PDF generator and this report.
+
+The existing Vite multipage structure, React workspace, routes, API calls, backend and tax engine remain unchanged. No application dependency was added. Animations use CSS, IntersectionObserver and Web Animations. Georgia and the existing system sans stack are shared across both entry points; removing the workspace's remote font request avoids font-swap layout shifts.
+
+## Copy and claims
+
+- This remains a synthetic-data development demo. No unsupported private-data, certification, encryption, current-law approval or no-sign-up claims were added.
+- The repo's period is TY 2026–27, not AY 2026–27. Its rule pack is `0.1.0-test`, `test-only`, with `ca_reviewed: false`. The page deliberately does not promise AY 2026–27 readiness.
+- The former all-in-memory claim was corrected: document bytes are kept in server memory, while tax cases, calculation snapshots, drafts, approvals and related workflow records persist in PostgreSQL. Closing the browser does not delete them. Confirm the deployed storage/retention configuration before a public launch.
+- Income scope copy follows the implemented input schema and escalation flags, rather than promising every planned income category from the scope document.
+- The hero and comparison show the existing engine's output for a resident individual under 60: salary INR 1,500,000; savings interest INR 12,400; 80C INR 150,000; 80D INR 25,000; TDS INR 110,000; other inputs default to zero. Old liability INR 203,548.80; new liability INR 99,434.40; difference INR 104,114.40; new-regime refund INR 10,565.60. These are labelled illustrations under test rules, not verified filing advice.
+- Contact links to `s6260887@gmail.com`, supplied by the user. The privacy link opens the factual data-handling section; it is not a substitute for a production privacy policy.
+- Both sample downloads use the original synthetic fixture. The PDF is explicitly marked as a demo fixture, not an official tax certificate.
+
+## Verification
+
+- `npm run build`: passed (TypeScript and Vite production build).
+- `PLAYWRIGHT_CHANNEL=msedge npm run test:presentation`: 16 passed. On PowerShell, set `$env:PLAYWRIGHT_CHANNEL='msedge'` first; omit this variable where Playwright Chromium is installed.
+- Landing and workspace layouts checked at 360, 768, 1280 and 1920px; no page-level horizontal overflow. The reminder table scrolls within its own keyboard-focusable container.
+- Carousel: arrows, dots, keyboard, horizontal touch events, vertical gesture preservation, deep links, inactive-slide focus exclusion, autoplay pause on hover/focus/manual pause and reduced motion.
+- FAQ: native keyboard operation, animated height transitions and immediate reduced-motion behavior. Multiple items may remain open, preserving the previous behavior.
+- Navigation: skip link, mobile disclosure/Escape, section focus, active anchor and workspace entry.
+- Motion: artwork pause, offscreen pause, reduced-motion suppression, no-JavaScript readable slides/FAQ.
+- axe: zero WCAG A/AA violations across all three slides and an open FAQ at all four widths (16 scans). This automated result complements the keyboard and visual checks; it does not claim a formal accessibility certification.
+- Workspace axe: zero WCAG A/AA violations on the returns view at 360 and 1280px, using synthetic API fixtures.
+- PDF: both pages rendered and visually reviewed. The real document extractor returns exactly the same eight field values and page numbers for PDF and TXT.
+- `git diff --check`: passed.
+
+Lighthouse on the original commit `724eaa4` and refreshed production builds, local headless Edge; scores can vary by host load:
+
+| Profile | Performance before → after | Accessibility before → after | Final CLS |
+| --- | --- | --- | --- |
+| Mobile | 99 → 100 | 96 → 100 | 0 |
+| Desktop | 90 → 99 | 96 → 100 | 0 |
+
+The final landing JavaScript is 5.70 kB (2.24 kB gzip), essentially unchanged from the original 5.33 kB (2.23 kB gzip). The landing no longer loads the medallion image/video. QA-only Lighthouse and axe packages live in the ignored `frontend/artifacts/qa-tools` directory, not the application's dependency graph.
+
+The workspace screenshot tests use explicit synthetic API responses. The full database-backed business-flow suite was not rerun because this change does not alter routes, API behavior or calculation logic. Real mobile Safari and Android devices were not available; touch behavior was exercised in headless Edge.
+
+## Files
+
+Changed:
+
+- `.gitignore` — ignore review artifacts; allow the specific synthetic PDF.
+- `frontend/index.html` — page sections, previews and truthful copy.
+- `frontend/src/styles/landing.css` — responsive layout and presentation.
+- `frontend/src/landing.ts` — nav, FAQ, reveals and artwork control.
+- `frontend/src/feature-showcase.ts` — accessible carousel controls and motion policy.
+- `frontend/src/styles/theme.css` — shared workspace styling and reminder table.
+- `frontend/src/features/returns/ReturnsWorkspace.tsx` — consolidated note and accessible scroll region.
+- `frontend/workspace/index.html` — remove remote font loading.
+- `frontend/package.json` — presentation test command only.
+- `frontend/e2e/landing.spec.ts` — interaction/responsive tests for the revised design.
+
+Added:
+
+- `.gitattributes` — preserve the PDF as binary on Windows checkouts.
+- `frontend/src/styles/tokens.css` — shared brand, typography, spacing, radii and shadows.
+- `frontend/public/media/sample-form-16.pdf` — two-page synthetic fixture.
+- `frontend/scripts/build-sample-pdf.py` — deterministic generator from the existing TXT.
+- `frontend/playwright.presentation.config.ts` — frontend-only test setup.
+- `frontend/e2e/presentation.spec.ts` — workspace layout and reminder checks.
+- `docs/07-presentation-refresh.md` — this handoff.
+
+## Local review artifacts
+
+Generated files are intentionally excluded from Git under `frontend/artifacts/design-review/`:
+
+- `landing-{360,768,1280,1920}.png`: full landing pages.
+- `hero-{360,768,1280,1920}.png`: first-viewport captures.
+- `workspace-{360,768,1280,1920}.png`: workspace with synthetic API fixtures.
+- `feature-show-*-{360,1280}.png`: each carousel state.
+- `sample-form-16-{1,2}.png`: PDF page renders.
+- `accessibility.json`, `workspace-accessibility.json`: axe results.
+- `lighthouse-{before,after}-{mobile,desktop}.json`, `lighthouse-summary.json`: measurements.
+- `design-gate-findings.json`: the unedited first-round template findings.
+
+Design direction: existing forest green and pale lime, Georgia italic display, system sans UI; product HTML rather than stock imagery. Voice: calm, specific and factual, preserving the user's headline. There are no stock assets, fabricated proof points or placeholder contact details. The design gate's sample-label, one-screen-section, visual-recognition, card-layout, copy/style and geometry rules are recorded rather than forcing this app into the skill's template. All measured text colors pass the requested AA target in the final axe scans; the gate's stricter 7:1 body-copy preference is not an AA requirement.

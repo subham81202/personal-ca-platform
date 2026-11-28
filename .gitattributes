@@ -1,0 +1,2 @@
+# Keep the downloadable PDF byte-for-byte intact on Windows checkouts.
+frontend/public/media/sample-form-16.pdf binary
