@@ -1,5 +1,11 @@
 # Personal CA presentation refresh
 
+## Automatic motion follow-up
+
+The latest request supersedes the opt-in controls below: all landing animations now start automatically, with no page, artwork or carousel play/pause buttons. Carousel rotation is three seconds. The saved motion setting and system preference no longer gate landing motion. Hover and keyboard focus still suspend carousel rotation; artwork and rotation suspend when offscreen or the tab is hidden. Arrows, dots and swipe navigation remain available. Active slides become focusable immediately while opacity and position animate.
+
+The previous motion controller was removed. Presentation coverage now checks automatic video/rim motion and text reveals, three-second rotation in both system motion modes, and that a previously saved disabled preference cannot stop playback. Docker localhost was checked separately to confirm the current scripts and removed controls are served.
+
 ## Motion controls follow-up
 
 Reduced-motion mode previously disabled the artwork, carousel autoplay and text reveals while also hiding the play buttons. The page now respects that system preference by default, exposes an **Enable animations** action below the hero copy, and remembers an explicit choice in localStorage (`personal-ca-motion`). Both individual play controls remain available; pressing either can opt into page motion. No system setting needs to change.
