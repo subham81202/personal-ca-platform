@@ -8,5 +8,7 @@ export default defineConfig({
   },
   server: {
     port: 5173,
+    // Browser audit profiles contain locked files on Windows and are never app source.
+    watch: { ignored: ["**/.taste-skill/**", "**/artifacts/**"] },
   },
 });

@@ -58,6 +58,7 @@ Changed:
 - `frontend/src/features/returns/ReturnsWorkspace.tsx` — consolidated note and accessible scroll region.
 - `frontend/workspace/index.html` — remove remote font loading.
 - `frontend/package.json` — presentation test command only.
+- `frontend/vite.config.ts` — exclude generated QA folders and locked browser profiles from the development watcher.
 - `frontend/e2e/landing.spec.ts` — interaction/responsive tests for the revised design.
 
 Added:
