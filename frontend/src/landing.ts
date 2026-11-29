@@ -55,15 +55,59 @@ setupFeatureShowcase(document.querySelector<HTMLElement>(".feature-showcase")!, 
 
 const art = document.querySelector<HTMLElement>(".product-art")!;
 const motionButton = document.querySelector<HTMLButtonElement>(".motion-toggle")!;
-let artVisible = true;
+const engraving = art.querySelector<HTMLElement>(".engraving")!;
+const film = art.querySelector<HTMLVideoElement>("video")!;
+let artVisible = false;
 let artPaused = false;
+let pointerFrame = 0;
+let pointerX = 0;
+let pointerY = 0;
+function resetLight() {
+  cancelAnimationFrame(pointerFrame);
+  pointerFrame = 0;
+  engraving.style.removeProperty("--lean-x");
+  engraving.style.removeProperty("--lean-y");
+  engraving.style.removeProperty("--light-angle");
+  engraving.classList.remove("lit", "rupee-hover");
+}
+engraving.addEventListener("pointermove", event => {
+  if (art.dataset.running !== "true" || event.pointerType !== "mouse") return;
+  pointerX = event.offsetX;
+  pointerY = event.offsetY;
+  if (pointerFrame) return;
+  pointerFrame = requestAnimationFrame(() => {
+    pointerFrame = 0;
+    const x = pointerX / engraving.clientWidth - .5;
+    const y = pointerY / engraving.clientHeight - .5;
+    engraving.style.setProperty("--lean-x", `${-5 * y}deg`);
+    engraving.style.setProperty("--lean-y", `${6 * x}deg`);
+    engraving.style.setProperty("--light-angle", `${Math.atan2(y, x)}rad`);
+    engraving.classList.add("lit");
+    engraving.classList.toggle("rupee-hover", Math.hypot(x, y * engraving.clientHeight / engraving.clientWidth) < .16);
+  });
+}, { passive: true });
+engraving.addEventListener("pointerleave", resetLight);
+engraving.addEventListener("pointercancel", resetLight);
 function syncArtwork() {
+  const running = !artPaused && !reduced.matches && artVisible && !document.hidden;
   motionButton.hidden = reduced.matches;
-  art.toggleAttribute("data-paused", artPaused || reduced.matches || !artVisible || document.hidden);
+  art.dataset.running = String(running);
   motionButton.setAttribute("aria-label", artPaused ? "Resume artwork motion" : "Pause artwork motion");
   motionButton.setAttribute("aria-pressed", String(artPaused));
   motionButton.firstElementChild!.textContent = artPaused ? "▷" : "Ⅱ";
+  if (!running) {
+    resetLight();
+    film.pause();
+    if (reduced.matches) film.classList.remove("playing");
+    return;
+  }
+  if (!film.src) film.src = film.dataset.src!;
+  if (!film.ended) void film.play().catch(() => film.classList.remove("playing"));
 }
+film.addEventListener("playing", () => {
+  if (art.dataset.running === "true") film.classList.add("playing");
+  else film.pause();
+});
 motionButton.addEventListener("click", () => { artPaused = !artPaused; syncArtwork(); });
 new IntersectionObserver(([entry]) => { artVisible = entry.isIntersecting; syncArtwork(); }).observe(art);
 document.addEventListener("visibilitychange", syncArtwork);

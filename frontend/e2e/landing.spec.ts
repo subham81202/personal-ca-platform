@@ -73,6 +73,8 @@ test('FAQ works by keyboard and reduced motion disables all animation', async ({
   await page.keyboard.press('Space');
   await expect(first).not.toHaveAttribute('open', '');
   await expect(page.locator('.motion-toggle')).toBeHidden();
+  await expect(page.locator('.engraving video')).toBeHidden();
+  await expect(page.locator('.engraving video')).not.toHaveAttribute('src');
   expect(await page.evaluate(() => document.getAnimations().filter(a => a.playState === 'running').length)).toBe(0);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await first.locator('summary').click();
@@ -83,12 +85,16 @@ test('FAQ works by keyboard and reduced motion disables all animation', async ({
 
 test('artwork can be paused and stops offscreen', async ({ page }) => {
   await page.goto('/');
+  await expect(page.locator('.engraving img')).toBeVisible();
+  await expect.poll(() => page.locator('.engraving img').evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await page.locator('.engraving').hover();
+  await expect(page.locator('.engraving')).toHaveClass(/rupee-hover/);
   await page.getByRole('button', { name: 'Pause artwork motion' }).click();
-  await expect(page.locator('.tax-summary')).toHaveCSS('animation-play-state', 'paused');
+  await expect(page.locator('.etched-orbit')).toHaveCSS('animation-play-state', 'paused');
   await page.getByRole('button', { name: 'Resume artwork motion' }).click();
-  await expect(page.locator('.tax-summary')).toHaveCSS('animation-play-state', 'running');
+  await expect(page.locator('.etched-orbit')).toHaveCSS('animation-play-state', 'running');
   await page.locator('#questions').scrollIntoViewIfNeeded();
-  await expect(page.locator('.tax-summary')).toHaveCSS('animation-play-state', 'paused');
+  await expect(page.locator('.etched-orbit')).toHaveCSS('animation-play-state', 'paused');
 });
 
 test('mobile navigation, active anchors, skip link, and workspace entry', async ({ page }) => {

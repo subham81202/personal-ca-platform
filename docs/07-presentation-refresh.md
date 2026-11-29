@@ -1,5 +1,11 @@
 # Personal CA presentation refresh
 
+## Hero follow-up
+
+At the user's request, the original rupee medallion replaces the tax-summary hero mock. The original WebP/MP4 assets, rotating rim and pointer lighting are restored in the right-hand hero position (below the copy on mobile). The separate icon-only pause button remains. Motion pauses offscreen and in hidden tabs; reduced motion shows the static poster without loading the video. All other sections and workspace improvements are retained. Production build and all 16 presentation tests pass after this change, with screenshots regenerated at all four widths.
+
+The refresh measurements and implementation notes below describe the earlier tax-summary hero version. In particular, its Lighthouse scores and statement about no hero media loading are historical, not measurements of the restored medallion.
+
 GATE: FAIL 69 (design-taste first round). This template gate is not treated as the acceptance gate for this existing app: it rejects several explicit requirements, including sample labels, a carousel, scroll reveals, compact section heights and the closing CTA band. Its two genuine AA contrast findings (step numbers and salary decimal text) were corrected. The final independent axe scan reports no WCAG A/AA violations on the landing page. See the saved gate findings for the exact original checks; no skill files or checker results were modified, and no waivers were added.
 
 ## Scope and review steps
