@@ -17,7 +17,7 @@ Development prototype built with **FastAPI (Python)** and **React + TypeScript**
    ```bash
    docker compose -f infrastructure/docker/docker-compose.yml run --rm backend alembic upgrade head
    ```
-   Open the landing page at `http://localhost:5173/`. Select **Explore the workspace** or visit `/workspace/` directly.
+   Open the landing page at `http://localhost:5173/`. Select **Try the demo** or visit `/workspace/` directly.
 4. Verify API health:
    ```bash
    curl http://localhost:8000/api/v1/health
@@ -32,6 +32,8 @@ Development prototype built with **FastAPI (Python)** and **React + TypeScript**
 The fast tests explicitly inject memory services. Set `PCA_TEST_DATABASE_URL` to a disposable PostgreSQL database to run the persistence checks, including an actual API process restart. The test role needs schema and role creation privileges. For local Python or browser runs, set `DATABASE_URL` to the host-accessible database URL (Compose publishes PostgreSQL on port 5433 by default) and run `alembic upgrade head` from `backend` first. Browser CI provisions its own migrated PostgreSQL service.
 
 Only the configured development bypass seeds synthetic demo users, tenants, memberships and minimal client profiles. Managed OIDC users require a preprovisioned active user (`identity_provider_id` matching the verified subject), active tenant, owner membership and tenant-owned client profile. There is no automatic production identity provisioning or memory fallback on database failure.
+
+The Docker frontend mounts the landing page, workspace entry, source, public assets and Vite configuration. File polling keeps hot reload working across Windows/Docker Desktop bind mounts. After changing Compose settings, apply them with `docker compose -f infrastructure/docker/docker-compose.yml up -d --no-deps frontend`. Package dependency changes still require rebuilding the frontend image.
 
 ## Repository Structure
 - `backend/` — FastAPI modular monolith (`core`, `api/v1`, `modules`, `integrations`, `workers`, `db`)

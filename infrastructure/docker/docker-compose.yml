@@ -49,11 +49,17 @@ services:
       context: ../../frontend
     environment:
       VITE_API_BASE_URL: http://localhost:${API_HOST_PORT:-8000}/api/v1
+      # Docker Desktop bind mounts on Windows may not emit filesystem events.
+      CHOKIDAR_USEPOLLING: "true"
+      CHOKIDAR_INTERVAL: "300"
     ports:
       - "127.0.0.1:${UI_HOST_PORT:-5173}:5173"
     volumes:
       - ../../frontend/index.html:/app/index.html:ro
       - ../../frontend/src:/app/src:ro
+      - ../../frontend/workspace:/app/workspace:ro
+      - ../../frontend/public:/app/public:ro
+      - ../../frontend/vite.config.ts:/app/vite.config.ts:ro
     depends_on:
       - backend
 
