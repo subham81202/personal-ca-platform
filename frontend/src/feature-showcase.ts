@@ -1,6 +1,8 @@
-const rotationDelay = 7000;
+import type { PageMotion } from "./page-motion";
 
-export function setupFeatureShowcase(root: HTMLElement, reducedMotion: MediaQueryList) {
+const rotationDelay = 5000;
+
+export function setupFeatureShowcase(root: HTMLElement, motion: PageMotion) {
   const slides = [...root.querySelectorAll<HTMLElement>(".feature-slide")];
   const dots = [...root.querySelectorAll<HTMLButtonElement>(".feature-dots button")];
   const announcement = root.querySelector<HTMLElement>(".feature-announcement")!;
@@ -12,11 +14,14 @@ export function setupFeatureShowcase(root: HTMLElement, reducedMotion: MediaQuer
   let hovered = false;
   let focused = false;
   let visible = false;
+  let explicitPlayback = false;
   let touchStart: { x: number; y: number } | undefined;
 
   function schedule() {
     window.clearTimeout(timer);
-    if (!paused && !hovered && !focused && visible && !document.hidden && !reducedMotion.matches) {
+    const readingSlide = slides.some(slide => slide.contains(document.activeElement));
+    const interactionPaused = (hovered || focused) && !explicitPlayback;
+    if (!paused && !interactionPaused && !readingSlide && visible && !document.hidden && motion.enabled) {
       timer = window.setTimeout(() => show(current + 1, false), rotationDelay);
     }
   }
@@ -41,7 +46,7 @@ export function setupFeatureShowcase(root: HTMLElement, reducedMotion: MediaQuer
     if (index < 0) return;
     show(index);
     // Hidden-slide anchors need to be activated before scrolling and focus can work.
-    slides[index].scrollIntoView({ block: "center", behavior: reducedMotion.matches ? "instant" : "smooth" });
+    slides[index].scrollIntoView({ block: "center", behavior: motion.enabled ? "smooth" : "instant" });
     slides[index].focus({ preventScroll: true });
   }
 
@@ -72,26 +77,30 @@ export function setupFeatureShowcase(root: HTMLElement, reducedMotion: MediaQuer
     if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) show(current + (dx < 0 ? 1 : -1));
   }, { passive: true });
   stage.addEventListener("touchcancel", () => { touchStart = undefined; }, { passive: true });
-  root.addEventListener("mouseenter", () => { hovered = true; schedule(); });
+  root.addEventListener("mouseenter", () => { hovered = true; explicitPlayback = false; schedule(); });
   root.addEventListener("mouseleave", () => { hovered = false; schedule(); });
-  root.addEventListener("focusin", () => { focused = true; schedule(); });
+  root.addEventListener("focusin", () => { focused = true; explicitPlayback = false; schedule(); });
   root.addEventListener("focusout", event => {
     focused = root.contains(event.relatedTarget as Node | null);
     schedule();
   });
   rotation.addEventListener("click", () => {
-    paused = !paused;
-    rotation.setAttribute("aria-label", paused ? "Play slides" : "Pause slides");
-    rotation.textContent = paused ? "▷" : "Ⅱ";
-    schedule();
+    const starting = paused || !motion.enabled;
+    paused = !starting;
+    explicitPlayback = starting;
+    if (starting && !motion.enabled) motion.setEnabled(true);
+    syncMotion();
   });
   function syncMotion() {
-    rotation.hidden = reducedMotion.matches;
+    const stopped = paused || !motion.enabled;
+    rotation.hidden = false;
+    rotation.setAttribute("aria-label", stopped ? "Play slides" : "Pause slides");
+    rotation.textContent = stopped ? "▷" : "Ⅱ";
     schedule();
   }
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }, { threshold: .25 }).observe(stage);
   document.addEventListener("visibilitychange", schedule);
-  reducedMotion.addEventListener("change", syncMotion);
+  motion.subscribe(syncMotion);
   window.addEventListener("hashchange", selectAnchor);
   document.querySelectorAll<HTMLAnchorElement>(".index-row a").forEach(link => {
     link.addEventListener("click", () => {

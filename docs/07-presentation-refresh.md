@@ -1,5 +1,13 @@
 # Personal CA presentation refresh
 
+## Motion controls follow-up
+
+Reduced-motion mode previously disabled the artwork, carousel autoplay and text reveals while also hiding the play buttons. The page now respects that system preference by default, exposes an **Enable animations** action below the hero copy, and remembers an explicit choice in localStorage (`personal-ca-motion`). Both individual play controls remain available; pressing either can opt into page motion. No system setting needs to change.
+
+The medallion retains its entrance video, continuous rotating rim and pointer lighting, with a restored centre-hover ripple. Hero text enters in a staggered fade; section headings, workflow steps and privacy points fade up on arrival. Slides advance every five seconds while visible, pausing on hover/focus unless the visitor explicitly presses Play. Focus inside a slide always suspends rotation. Reduced motion, offscreen artwork and hidden-tab suspension remain supported.
+
+Validation: production build passed; all 19 presentation tests passed in headless Edge. Added checks verify actual video progress and rim movement, scroll-reveal keyframes, persistent motion choices, and autoplay while its Play button retains focus. Screenshots were refreshed at 360, 768, 1280 and 1920px with no horizontal overflow. No dependencies, routes or tax logic changed. This follow-up adds `frontend/src/page-motion.ts` and updates the landing markup, scripts, CSS, presentation tests and this report.
+
 ## Hero follow-up
 
 At the user's request, the original rupee medallion replaces the tax-summary hero mock. The original WebP/MP4 assets, rotating rim and pointer lighting are restored in the right-hand hero position (below the copy on mobile). The separate icon-only pause button remains. Motion pauses offscreen and in hidden tabs; reduced motion shows the static poster without loading the video. All other sections and workspace improvements are retained. Production build and all 16 presentation tests pass after this change, with screenshots regenerated at all four widths.

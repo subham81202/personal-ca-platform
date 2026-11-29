@@ -24,13 +24,14 @@ test('carousel supports arrows, dots, keyboard, and deep links', async ({ page }
 });
 
 test('autoplay pauses for hover, focus, explicit pause, and reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.clock.install();
   await page.goto('/');
   const root = page.locator('.feature-showcase');
   await root.scrollIntoViewIfNeeded();
   await page.mouse.move(0, 0);
   await page.waitForTimeout(100);
-  await page.clock.runFor(7200);
+  await page.clock.runFor(5200);
   await expect(page.locator('#compare')).toHaveAttribute('data-active', '');
   await root.hover();
   await page.clock.runFor(7200);
@@ -45,7 +46,7 @@ test('autoplay pauses for hover, focus, explicit pause, and reduced motion', asy
   await page.clock.runFor(7200);
   await expect(page.locator('#compare')).toHaveAttribute('data-active', '');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(page.locator('.feature-rotation')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Play slides' })).toBeVisible();
   await page.clock.runFor(7200);
   await expect(page.locator('#compare')).toHaveAttribute('data-active', '');
 });
@@ -72,7 +73,7 @@ test('FAQ works by keyboard and reduced motion disables all animation', async ({
   await expect(first.locator('p')).toBeVisible();
   await page.keyboard.press('Space');
   await expect(first).not.toHaveAttribute('open', '');
-  await expect(page.locator('.motion-toggle')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Resume artwork motion' })).toBeVisible();
   await expect(page.locator('.engraving video')).toBeHidden();
   await expect(page.locator('.engraving video')).not.toHaveAttribute('src');
   expect(await page.evaluate(() => document.getAnimations().filter(a => a.playState === 'running').length)).toBe(0);
@@ -84,6 +85,7 @@ test('FAQ works by keyboard and reduced motion disables all animation', async ({
 });
 
 test('artwork can be paused and stops offscreen', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
   await expect(page.locator('.engraving img')).toBeVisible();
   await expect.poll(() => page.locator('.engraving img').evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
@@ -95,6 +97,64 @@ test('artwork can be paused and stops offscreen', async ({ page }) => {
   await expect(page.locator('.etched-orbit')).toHaveCSS('animation-play-state', 'running');
   await page.locator('#questions').scrollIntoViewIfNeeded();
   await expect(page.locator('.etched-orbit')).toHaveCSS('animation-play-state', 'paused');
+});
+
+test('page motion opt-in restores artwork and text fades, persists, and can be paused', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduced');
+  await expect(page.locator('.engraving video')).not.toHaveAttribute('src');
+  await expect(page.locator('.page-motion-status')).toHaveText('System motion preference: reduced');
+  await page.getByRole('button', { name: 'Enable animations', exact: true }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'full');
+  await expect(page.locator('.hero-copy h1')).toHaveCSS('animation-name', 'hero-enter');
+  await expect(page.locator('.etched-orbit')).toHaveCSS('animation-play-state', 'running');
+  await expect.poll(() => page.locator('.engraving video').evaluate(el => (el as HTMLVideoElement).currentTime)).toBeGreaterThan(0);
+  const firstTransform = await page.locator('.etched-orbit').evaluate(el => getComputedStyle(el).transform);
+  await expect.poll(() => page.locator('.etched-orbit').evaluate(el => getComputedStyle(el).transform)).not.toBe(firstTransform);
+  // Capture scroll-reveal keyframes at creation, rather than racing their short duration.
+  await page.evaluate(() => {
+    const animate = Element.prototype.animate;
+    Element.prototype.animate = function (keyframes, options) {
+      if (this.matches('[data-reveal]')) this.setAttribute('data-tested-keyframes', JSON.stringify(keyframes));
+      return animate.call(this, keyframes, options);
+    };
+  });
+  const reveal = page.locator('[data-reveal]').filter({ has: page.getByRole('heading', { name: 'Inside Personal CA' }) });
+  await reveal.scrollIntoViewIfNeeded();
+  await expect(reveal).toHaveAttribute('data-tested-keyframes', /"opacity":0/);
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'full');
+  await page.getByRole('button', { name: 'Pause animations', exact: true }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduced');
+  expect(await page.evaluate(() => document.getAnimations().filter(a => a.playState === 'running').length)).toBe(0);
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduced');
+});
+
+test('Play slides overrides reduced motion and starts autoplay with its control focused', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.clock.install();
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Play slides' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'full');
+  await expect(page.getByRole('button', { name: 'Pause slides' })).toBeFocused();
+  await page.clock.runFor(5200);
+  await expect(page.locator('#compare')).toHaveAttribute('data-active', '');
+  await page.clock.runFor(5200);
+  await expect(page.locator('#prepare')).toHaveAttribute('data-active', '');
+  await page.getByRole('button', { name: 'Pause slides' }).click();
+  await page.clock.runFor(5200);
+  await expect(page.locator('#prepare')).toHaveAttribute('data-active', '');
+});
+
+test('artwork play control can opt in directly from reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Resume artwork motion' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'full');
+  await expect(page.locator('.etched-orbit')).toHaveCSS('animation-play-state', 'running');
+  await expect.poll(() => page.locator('.engraving video').evaluate(el => (el as HTMLVideoElement).currentTime)).toBeGreaterThan(0);
 });
 
 test('mobile navigation, active anchors, skip link, and workspace entry', async ({ page }) => {

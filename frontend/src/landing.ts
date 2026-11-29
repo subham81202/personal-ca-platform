@@ -1,6 +1,7 @@
 import { setupFeatureShowcase } from "./feature-showcase";
+import { setupPageMotion } from "./page-motion";
 
-const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const motion = setupPageMotion();
 const phone = matchMedia("(max-width: 700px)");
 const menu = document.querySelector<HTMLButtonElement>(".menu-toggle")!;
 const nav = document.querySelector<HTMLElement>("#landing-nav")!;
@@ -51,7 +52,7 @@ addEventListener("scroll", () => {
 }, { passive: true });
 addEventListener("resize", updateNavigation);
 updateNavigation();
-setupFeatureShowcase(document.querySelector<HTMLElement>(".feature-showcase")!, reduced);
+setupFeatureShowcase(document.querySelector<HTMLElement>(".feature-showcase")!, motion);
 
 const art = document.querySelector<HTMLElement>(".product-art")!;
 const motionButton = document.querySelector<HTMLButtonElement>(".motion-toggle")!;
@@ -89,16 +90,16 @@ engraving.addEventListener("pointermove", event => {
 engraving.addEventListener("pointerleave", resetLight);
 engraving.addEventListener("pointercancel", resetLight);
 function syncArtwork() {
-  const running = !artPaused && !reduced.matches && artVisible && !document.hidden;
-  motionButton.hidden = reduced.matches;
+  const running = !artPaused && motion.enabled && artVisible && !document.hidden;
+  motionButton.hidden = false;
   art.dataset.running = String(running);
-  motionButton.setAttribute("aria-label", artPaused ? "Resume artwork motion" : "Pause artwork motion");
-  motionButton.setAttribute("aria-pressed", String(artPaused));
-  motionButton.firstElementChild!.textContent = artPaused ? "▷" : "Ⅱ";
+  motionButton.setAttribute("aria-label", artPaused || !motion.enabled ? "Resume artwork motion" : "Pause artwork motion");
+  motionButton.setAttribute("aria-pressed", String(artPaused || !motion.enabled));
+  motionButton.firstElementChild!.textContent = artPaused || !motion.enabled ? "▷" : "Ⅱ";
   if (!running) {
     resetLight();
     film.pause();
-    if (reduced.matches) film.classList.remove("playing");
+    if (!motion.enabled) film.classList.remove("playing");
     return;
   }
   if (!film.src) film.src = film.dataset.src!;
@@ -108,10 +109,16 @@ film.addEventListener("playing", () => {
   if (art.dataset.running === "true") film.classList.add("playing");
   else film.pause();
 });
-motionButton.addEventListener("click", () => { artPaused = !artPaused; syncArtwork(); });
+motionButton.addEventListener("click", () => {
+  const starting = artPaused || !motion.enabled;
+  artPaused = !starting;
+  if (starting && film.ended) film.currentTime = 0;
+  if (starting && !motion.enabled) motion.setEnabled(true);
+  syncArtwork();
+});
 new IntersectionObserver(([entry]) => { artVisible = entry.isIntersecting; syncArtwork(); }).observe(art);
 document.addEventListener("visibilitychange", syncArtwork);
-reduced.addEventListener("change", syncArtwork);
+motion.subscribe(syncArtwork);
 syncArtwork();
 
 // Native details remain functional without JS. WAAPI adds interruption-safe height transitions.
@@ -125,7 +132,7 @@ for (const detail of document.querySelectorAll<HTMLDetailsElement>(".answers det
     const fromHeight = detail.getBoundingClientRect().height;
     accordionAnimations.get(detail)?.cancel();
     accordionTargets.set(detail, open);
-    if (reduced.matches) { detail.open = open; accordionTargets.delete(detail); return; }
+    if (!motion.enabled) { detail.open = open; accordionTargets.delete(detail); return; }
     detail.open = true;
     const toHeight = open ? detail.getBoundingClientRect().height : summary.getBoundingClientRect().height + 1;
     const animation = detail.animate([
@@ -141,24 +148,37 @@ for (const detail of document.querySelectorAll<HTMLDetailsElement>(".answers det
   });
 }
 
-// Animate only as content enters; nothing is hidden before JavaScript or left invisible on fast scroll.
+// Animate on arrival without leaving content hidden before JavaScript or on fast scroll.
 const reveals = new Set<Animation>();
+const revealed = new WeakSet<Element>();
+const revealElements = [...document.querySelectorAll("[data-reveal], .workflow-steps > li, .privacy-points > li")];
+function reveal(element: Element) {
+  if (!motion.enabled || revealed.has(element)) return;
+  revealed.add(element);
+  const animation = element.animate([
+    { opacity: 0, transform: "translateY(14px)" },
+    { opacity: 1, transform: "translateY(0)" },
+  ], { duration: 600, easing: "cubic-bezier(.22, 1, .36, 1)" });
+  reveals.add(animation);
+  animation.onfinish = () => reveals.delete(animation);
+}
 const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
+    if (!entry.isIntersecting || !motion.enabled) return;
+    reveal(entry.target);
     observer.unobserve(entry.target);
-    if (reduced.matches) return;
-    const animation = entry.target.animate([
-      { opacity: .3, transform: "translateY(12px)" },
-      { opacity: 1, transform: "translateY(0)" },
-    ], { duration: 550, easing: "cubic-bezier(.22, 1, .36, 1)" });
-    reveals.add(animation);
-    animation.onfinish = () => reveals.delete(animation);
   });
-}, { threshold: .12 });
-document.querySelectorAll("[data-reveal]").forEach(element => observer.observe(element));
-reduced.addEventListener("change", () => {
-  if (!reduced.matches) return;
+}, { threshold: .15 });
+revealElements.forEach(element => observer.observe(element));
+motion.subscribe(() => {
+  if (motion.enabled) {
+    // Turning motion on should also reveal the content already in view.
+    revealElements.forEach(element => {
+      const rect = element.getBoundingClientRect();
+      if (rect.top < innerHeight && rect.bottom > 0) reveal(element);
+    });
+    return;
+  }
   reveals.forEach(animation => animation.cancel());
   reveals.clear();
   accordionAnimations.forEach((animation, detail) => {

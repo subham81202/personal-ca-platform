@@ -103,10 +103,17 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .closing-cta { background: var(--forest); color: var(--cream); padding-block: 5rem; }.closing-cta .wrap { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }.closing-cta em { color: var(--lime); }.closing-cta .primary { flex: none; }
 .footer { background: #0d2822; color: #c0d0c3; }.footer-top { display: flex; align-items: start; justify-content: space-between; gap: 2rem; padding: 3.5rem 0 2.5rem; }.footer-top p { font-size: .8125rem; margin-top: .75rem; }.footer-top nav { display: grid; grid-template-columns: auto auto; gap: .2rem 3rem; }.footer nav a, .footer-bottom a { display: inline-flex; align-items: center; min-height: 44px; font-size: .8125rem; }.footer-bottom { border-top: 1px solid #ffffff24; display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding-block: 1.5rem; font-size: .75rem; }.footer-bottom a { white-space: nowrap; gap: .5rem; }
 .feature-paper { font-variant-numeric: tabular-nums lining-nums; }
-@media (prefers-reduced-motion: no-preference) {
-  .hero-copy { animation: hero-enter 600ms var(--ease) both; }
-  @keyframes hero-enter { from { opacity: .2; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-}
+[data-motion="full"] .hero-copy > * { animation: hero-enter 600ms var(--ease) both; }
+[data-motion="full"] .hero-copy h1 { animation-delay: 60ms; }
+[data-motion="full"] .hero-copy .intro { animation-delay: 120ms; }
+[data-motion="full"] .hero-copy .actions { animation-delay: 180ms; }
+[data-motion="full"] .hero-copy .demo-note { animation-delay: 240ms; }
+@keyframes hero-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.page-motion { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1rem; margin-top: .35rem; }
+.page-motion-toggle { border: 0; padding: 0; background: transparent; color: #c3d1be; min-height: 44px; font-size: .75rem; text-decoration: underline; text-underline-offset: .25em; }
+.page-motion-status { font-size: .6875rem; color: #c3d1be; }
+.rupee-hover .rupee-halo::after { content: ''; position: absolute; inset: 0; border: 2px solid #f8e7a9; border-radius: inherit; animation: rupee-ripple 600ms ease-out both; }
+@keyframes rupee-ripple { from { transform: scale(.96); opacity: .95; } to { transform: scale(1.68); opacity: 0; } }
 @media (max-width: 1050px) {
   .nav-actions { gap: 1.5rem; }.nav-actions nav { gap: 1.25rem; }.hero-grid { gap: 2rem; }
   .trust-strip .wrap { gap: 1.5rem; }.trust-strip .wrap > span + span { padding-left: 1.5rem; }
@@ -142,9 +149,12 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 359px) {
   :root { --edge: 1rem; }.hero h1 { font-size: 3.1rem; }.brand { font-size: 1.05rem; }.nav-actions { gap: .3rem; }.nav-cta { font-size: .625rem; }.mark { height: 18px; }.feature-controls button { width: 44px; height: 44px; }.feature-arrows, .feature-dots { gap: 0; }.feature-controls .feature-rotation { margin-right: 0; }
 }
+/* Default to the OS setting, while honoring a visitor's explicit page-level choice. */
+:root[data-motion="reduced"], [data-motion="reduced"] *, [data-motion="reduced"] *::before, [data-motion="reduced"] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+[data-motion="reduced"] .engraving video { display: none; }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-  :root { scroll-behavior: auto; }.motion-toggle, .engraving video { display: none !important; }
+  :root:not([data-motion="full"]), :root:not([data-motion="full"]) *, :root:not([data-motion="full"]) *::before, :root:not([data-motion="full"]) *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  :root:not([data-motion="full"]) .engraving video { display: none; }
 }
 
 /* Without scripting, the full walkthrough remains readable in document order. */
